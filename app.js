@@ -138,6 +138,179 @@ if (
   updateParallax();
 }
 
+// Make the desktop navigation denser as it sticks to the top of the page.
+const header = document.querySelector(".header");
+if (header) {
+  const desktopHeader = window.matchMedia("(min-width: 801px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const nav = header.querySelector("nav");
+  const navLinks = [...(nav?.querySelectorAll("a") || [])];
+  const navSections = navLinks
+    .map((link) => {
+      const hash = link.getAttribute("href");
+      return {
+        link,
+        section:
+          hash === "#"
+            ? document.querySelector(".luxury-hero")
+            : hash?.startsWith("#")
+              ? document.getElementById(decodeURIComponent(hash.slice(1)))
+              : null,
+      };
+    })
+    .filter((item) => item.section);
+  let headerScrollFrame = 0;
+  let navigationFrame = 0;
+
+  function setActiveNavigationLink(activeLink) {
+    navLinks.forEach((link) => {
+      const active = link === activeLink;
+      link.classList.toggle("current", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function updateActiveNavigationLink() {
+    if (!navSections.length) return;
+    const activeLine = header.offsetHeight + 32;
+    let activeSection = navSections[0];
+
+    navSections.forEach((item) => {
+      if (item.section.getBoundingClientRect().top <= activeLine) {
+        activeSection = item;
+      }
+    });
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2
+    ) {
+      activeSection = navSections[navSections.length - 1];
+    }
+    setActiveNavigationLink(activeSection.link);
+  }
+
+  function stopSmoothNavigation() {
+    if (navigationFrame) {
+      window.cancelAnimationFrame(navigationFrame);
+      navigationFrame = 0;
+    }
+    document.documentElement.classList.remove("nav-scroll-active");
+    window.removeEventListener("wheel", stopSmoothNavigation);
+    window.removeEventListener("touchstart", stopSmoothNavigation);
+    window.removeEventListener("keydown", cancelSmoothNavigationForKey);
+  }
+
+  function cancelSmoothNavigationForKey(event) {
+    if (
+      ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(
+        event.key,
+      )
+    ) {
+      stopSmoothNavigation();
+    }
+  }
+
+  function startSmoothNavigation(destination) {
+    stopSmoothNavigation();
+    const start = window.scrollY;
+    const distance = destination - start;
+    if (Math.abs(distance) < 1) return;
+
+    const duration = 700 + Math.min(Math.abs(distance) / 3000, 1) * 300;
+    const startTime = performance.now();
+    document.documentElement.classList.add("nav-scroll-active");
+    window.addEventListener("wheel", stopSmoothNavigation, { passive: true });
+    window.addEventListener("touchstart", stopSmoothNavigation, {
+      passive: true,
+    });
+    window.addEventListener("keydown", cancelSmoothNavigationForKey);
+
+    function animateNavigation(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      window.scrollTo(0, start + distance * eased);
+      if (progress < 1) {
+        navigationFrame = window.requestAnimationFrame(animateNavigation);
+      } else {
+        navigationFrame = 0;
+        stopSmoothNavigation();
+      }
+    }
+
+    navigationFrame = window.requestAnimationFrame(animateNavigation);
+  }
+
+  nav?.addEventListener("click", (event) => {
+    const link =
+      event.target instanceof Element ? event.target.closest("a") : null;
+    if (
+      !link ||
+      !desktopHeader.matches ||
+      reducedMotion.matches ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const hash = link.getAttribute("href");
+    if (!hash || !hash.startsWith("#")) return;
+    const target =
+      hash === "#"
+        ? null
+        : document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (hash !== "#" && !target) return;
+
+    event.preventDefault();
+    stopSmoothNavigation();
+    window.history.pushState(null, "", hash);
+    const destination = target
+      ? target.getBoundingClientRect().top +
+        window.scrollY -
+        header.offsetHeight -
+        24
+      : 0;
+    startSmoothNavigation(
+      Math.max(
+        0,
+        Math.min(
+          destination,
+          document.documentElement.scrollHeight - window.innerHeight,
+        ),
+      ),
+    );
+  });
+
+  function updateHeaderScrollState() {
+    if (!desktopHeader.matches) {
+      stopSmoothNavigation();
+      header.classList.remove("is-scrolled");
+      return;
+    }
+    if (headerScrollFrame) return;
+    headerScrollFrame = window.requestAnimationFrame(() => {
+      headerScrollFrame = 0;
+      header.classList.toggle(
+        "is-scrolled",
+        desktopHeader.matches && window.scrollY > 24,
+      );
+      if (desktopHeader.matches) updateActiveNavigationLink();
+    });
+  }
+
+  window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+  window.addEventListener("resize", updateHeaderScrollState);
+  window.addEventListener("popstate", () => {
+    stopSmoothNavigation();
+    updateHeaderScrollState();
+  });
+  updateHeaderScrollState();
+}
+
 // 2. КАЛЬКУЛЯТОР
 // Доход = число рекомендаций × фиксированное вознаграждение (менять можно только здесь).
 const REWARD = 25000;
