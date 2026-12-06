@@ -3652,3 +3652,100 @@ body.is-loading { overflow: hidden; }
     transition: none;
   }
 }
+
+@media (max-width: 600px) {
+  .offer-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(102px, 28vw, 120px);
+    grid-template-areas:
+      "top top"
+      "title visual"
+      "description visual"
+      "bottom bottom";
+    column-gap: 12px;
+    padding: 15px;
+  }
+  .card-top {
+    grid-area: top;
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+  .card-top strong {
+    min-width: 0;
+    font-size: 17px;
+  }
+  .card-category {
+    font-size: 9px;
+    max-width: 90px;
+  }
+  .card-visual {
+    grid-area: visual;
+    width: 100%;
+    height: auto;
+    min-height: 92px;
+    margin: 0;
+    overflow: visible;
+    background: radial-gradient(
+      ellipse at 50% 65%,
+      color-mix(in srgb, var(--bank) 13%, transparent),
+      transparent 68%
+    );
+  }
+  .credit-card {
+    width: clamp(92px, 26vw, 112px);
+    height: auto;
+    aspect-ratio: 160 / 98;
+    padding: 10px;
+    transform: rotate(-10deg);
+    box-shadow: 4px 8px 12px #00000055;
+  }
+  .credit-card b {
+    font-size: 10px;
+  }
+  .card-chip {
+    left: 11px;
+    bottom: 17px;
+    width: 16px;
+    height: 12px;
+  }
+  .card-mir {
+    right: 8px;
+    bottom: 7px;
+    font-size: 8px;
+  }
+  .offer-card h3 {
+    grid-area: title;
+    min-width: 0;
+    margin-top: 0;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .offer-card p {
+    grid-area: description;
+    min-width: 0;
+    min-height: 0;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .card-bottom {
+    grid-area: bottom;
+    min-width: 0;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .card-bottom > div {
+    min-width: 0;
+  }
+  .card-bottom small {
+    margin-bottom: 3px;
+  }
+  .card-bottom strong {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .round-button {
+    flex: 0 0 40px;
+  }
+}
