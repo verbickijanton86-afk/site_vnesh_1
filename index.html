@@ -53,7 +53,7 @@
     <main>
       <!-- ГЛАВНЫЙ ЭКРАН: название, подзаголовок и коллекция. -->
       <section class="luxury-hero" aria-labelledby="hero-title">
-        <div class="hero-top wrap">
+        <div class="hero-top wrap" data-parallax-speed="0.04">
           <p class="hero-overline">ФИНАНСЫ. СВЯЗИ. НОВЫЙ УРОВЕНЬ.</p>
           <h1 id="hero-title">
             <img
@@ -79,9 +79,9 @@
           НАЧАТЬ
           <span>⟶</span>
         </a>
-        <div class="ribbon ribbon-one" aria-hidden="true"></div>
-        <div class="ribbon ribbon-two" aria-hidden="true"></div>
-        <div class="collection-heading">
+        <div class="ribbon ribbon-one" data-parallax-speed="0.12" aria-hidden="true"></div>
+        <div class="ribbon ribbon-two" data-parallax-speed="0.08" aria-hidden="true"></div>
+        <div class="collection-heading" data-parallax-speed="0.06">
           <span>КОЛЛЕКЦИЯ AUVIX</span>
           <h2>Стиль в деталях.</h2>
           <p>Три характера. Один стандарт.</p>
@@ -109,6 +109,7 @@
             </span>
             <span
               class="holder-product product-initiate"
+              data-parallax-speed="0.035"
               role="img"
               aria-label="Серебристый металлический картхолдер AUVIX INITIATE"
             ></span>
@@ -133,6 +134,7 @@
             </span>
             <span
               class="holder-product product-partner"
+              data-parallax-speed="0.035"
               role="img"
               aria-label="Чёрный кожаный картхолдер AUVIX PARTNER"
             ></span>
@@ -157,6 +159,7 @@
             </span>
             <span
               class="holder-product product-apex"
+              data-parallax-speed="0.035"
               role="img"
               aria-label="Чёрный мраморный картхолдер AUVIX APEX"
             ></span>
@@ -173,7 +176,9 @@
             id="holder-prev"
             aria-label="Предыдущий картхолдер"
           >
-            ←
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
           </button>
           <div class="collection-pagination">
             <span id="holder-counter" aria-live="polite">02 / 03</span>
@@ -193,7 +198,9 @@
             id="holder-next"
             aria-label="Следующий картхолдер"
           >
-            →
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
           </button>
         </div>
         <div class="hero-bottom wrap">
@@ -535,6 +542,11 @@
         <a href="#offers">Предложения ↗</a>
         <a href="#faq">Вопросы и ответы ↗</a>
       </div>
+      <nav class="legal-links" aria-label="Правовая информация">
+        <a href="legal.html#privacy">Политика конфиденциальности</a>
+        <a href="legal.html#terms">Пользовательское соглашение</a>
+        <a href="legal.html#consent">Согласие на обработку данных</a>
+      </nav>
       <div class="footer-bottom">
         <span>© 2026 auvix. Концепция партнёрской платформы.</span>
         <span>Сделано для тех, кто видит возможности.</span>

@@ -76,6 +76,44 @@ document.querySelectorAll(".filter").forEach((button) =>
 $("#search").addEventListener("input", renderOffers);
 renderOffers();
 
+// ПАРАЛЛАКС ГЛАВНОГО ЭКРАНА
+const parallaxHero = document.querySelector(".luxury-hero");
+const parallaxEnd = document.querySelector("#offers");
+const parallaxLayers = [
+  ...document.querySelectorAll(".luxury-hero [data-parallax-speed]"),
+];
+
+if (
+  parallaxHero &&
+  parallaxEnd &&
+  parallaxLayers.length &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  let parallaxFrame = 0;
+
+  function updateParallax() {
+    if (parallaxFrame) return;
+    parallaxFrame = window.requestAnimationFrame(() => {
+      parallaxFrame = 0;
+      const start = parallaxHero.getBoundingClientRect().top + window.scrollY;
+      const end = parallaxEnd.getBoundingClientRect().top + window.scrollY;
+      const distance = Math.min(
+        Math.max(window.scrollY - start, 0),
+        Math.max(end - start, 0),
+      );
+
+      parallaxLayers.forEach((layer) => {
+        const speed = Number(layer.dataset.parallaxSpeed);
+        layer.style.setProperty("--parallax-y", `${distance * speed}px`);
+      });
+    });
+  }
+
+  window.addEventListener("scroll", updateParallax, { passive: true });
+  window.addEventListener("resize", updateParallax);
+  updateParallax();
+}
+
 // 2. КАЛЬКУЛЯТОР
 // Доход = число рекомендаций × фиксированное вознаграждение (менять можно только здесь).
 const REWARD = 25000;
@@ -117,14 +155,26 @@ modal.addEventListener("click", (e) => {
 
 // 4. ДЕМО-КАБИНЕТ
 // Профиль хранится только в браузере, а не на сервере.
-// Ключ flow-demo-profile оставлен для совместимости с сохранёнными профилями.
+// Локальный профиль автоматически очищается через 30 дней.
 function getProfile() {
   try {
-    return JSON.parse(localStorage.getItem("flow-demo-profile"));
+    const profile = JSON.parse(localStorage.getItem("flow-demo-profile"));
+    const retentionMs = 30 * 24 * 60 * 60 * 1000;
+    if (
+      !profile ||
+      !Number.isFinite(profile.savedAt) ||
+      profile.savedAt > Date.now() ||
+      Date.now() - profile.savedAt >= retentionMs
+    ) {
+      localStorage.removeItem("flow-demo-profile");
+      return null;
+    }
+    return profile;
   } catch {
     return null;
   }
 }
+getProfile();
 
 // Пользовательское имя преобразуется в безопасный текст перед вставкой в HTML.
 function escapeHtml(s) {
@@ -193,7 +243,8 @@ function join() {
           <option value="Реклама">Реклама</option>
           <option value="Другое">Другое</option>
         </select>
-        <label class="consent-row"><input type="checkbox" id="partner-consent" required /> Я согласен(на) на отправку этих данных владельцу сайта для рассмотрения заявки.</label>
+        <p class="consent-notice">Перед отправкой прочтите <a href="legal.html#privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>.</p>
+        <label class="consent-row"><input type="checkbox" id="partner-consent" required /> Даю отдельное согласие на обработку персональных данных по <a href="legal.html#consent" target="_blank" rel="noopener">тексту согласия</a>.</label>
         <button class="button green" type="submit" id="submit-application">Отправить анкету <span>↗</span></button>
       </div>
       <p class="modal-copy" id="storage-error" role="status" aria-live="polite"></p>
@@ -233,7 +284,7 @@ function join() {
       let result = {};
       try { result = await response.json(); } catch {}
       if (!response.ok || !result.ok) { const err = new Error(result.error || "send_failed"); err.info = result; throw err; }
-      try { localStorage.setItem("flow-demo-profile", JSON.stringify({ name, username, socials, channel, source, ageConfirmed: true })); } catch {}
+      try { localStorage.setItem("flow-demo-profile", JSON.stringify({ name, username, socials, channel, source, ageConfirmed: true, savedAt: Date.now() })); } catch {}
       status.textContent = "Анкета отправлена! Мы свяжемся с тобой.";
       submit.hidden = true;
     } catch (error) {
