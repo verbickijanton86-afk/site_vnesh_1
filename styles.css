@@ -1993,8 +1993,25 @@ img:not(.brand-logo) {
   padding-top: 55px;
   background: transparent;
 }
-.luxury-hero [data-parallax-speed] {
+[data-parallax-speed] {
   translate: 0 var(--parallax-y, 0px);
+}
+#offers.section {
+  position: relative;
+  isolation: isolate;
+}
+#offers.section::before {
+  content: "";
+  position: absolute;
+  inset: -72px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 72% 45% at 50% 0,
+    rgba(255, 255, 255, 0.045),
+    transparent 75%
+  );
+  transform: translate3d(0, var(--offers-parallax-y, 0px), 0);
 }
 /* Большой логотип и надпись «Больше, чем финансы». */
 .hero-top {
@@ -3166,6 +3183,42 @@ img:not(.brand-logo) {
   }
   .holder-requirement {
     font-size: 14px;
+  }
+}
+
+.icon-switch {
+  display: contents;
+}
+.icon-switch .mobile-icon {
+  display: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.12em;
+}
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .icon-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  .icon-switch .icon-glyph {
+    display: none;
+  }
+  .icon-switch .mobile-icon {
+    display: block;
+  }
+  .icon-switch.is-busy .icon-glyph {
+    display: inline;
+  }
+  .icon-switch.is-busy .mobile-icon {
+    display: none;
   }
 }
 

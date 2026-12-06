@@ -16,7 +16,11 @@
     <script src="app.js" defer></script>
   </head>
   <body class="is-loading">
-    <div class="radial-dark-background" aria-hidden="true"></div>
+    <div
+      class="radial-dark-background"
+      data-parallax-speed="-0.018"
+      aria-hidden="true"
+    ></div>
     <div class="site-intro" id="site-intro" aria-label="AUVIX — загрузка сайта">
       <div class="intro-mark">AUVIX</div>
       <span class="intro-line"></span>
@@ -41,7 +45,13 @@
       </nav>
       <button class="header-login" data-join>
         Вход
-        <span>↗</span>
+        <span class="icon-switch" aria-hidden="true">
+          <span class="icon-glyph">↗</span>
+          <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+            <path d="M14 4h6v6m0-6-9 9" />
+            <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+          </svg>
+        </span>
       </button>
       <button
         class="menu-button"
@@ -55,7 +65,7 @@
     <main>
       <!-- ГЛАВНЫЙ ЭКРАН: название, подзаголовок и коллекция. -->
       <section class="luxury-hero" aria-labelledby="hero-title">
-        <div class="hero-top wrap" data-parallax-speed="0.04">
+        <div class="hero-top wrap" data-parallax-speed="0.018">
           <p class="hero-overline">ФИНАНСЫ. СВЯЗИ. НОВЫЙ УРОВЕНЬ.</p>
           <h1 id="hero-title">
             <img
@@ -73,18 +83,18 @@
           <p>
             ДЛЯ ТЕХ,
             <br />
-            КТО ВЫБИРАЕТ БОЛЬШЕ.
+            КТО ВЫБИРАЕТ БОЛЬШЕ
             <br />
-            И ДВИЖЕТСЯ ВПЕРЁД.
+            И ДВИЖЕТСЯ ВПЕРЁД
           </p>
         </div>
         <a href="#offers" class="hero-side hero-side-right">
           НАЧАТЬ
           <span>⟶</span>
         </a>
-        <div class="ribbon ribbon-one" data-parallax-speed="0.12" aria-hidden="true"></div>
-        <div class="ribbon ribbon-two" data-parallax-speed="0.08" aria-hidden="true"></div>
-        <div class="collection-heading" data-parallax-speed="0.06">
+        <div class="ribbon ribbon-one" data-parallax-speed="0.045" aria-hidden="true"></div>
+        <div class="ribbon ribbon-two" data-parallax-speed="0.032" aria-hidden="true"></div>
+        <div class="collection-heading" data-parallax-speed="0.025">
           <span>КОЛЛЕКЦИЯ AUVIX</span>
           <h2>Стиль в деталях</h2>
           <p>Три характера. Один стандарт</p>
@@ -104,7 +114,16 @@
           >
             <span class="folder-tab">
               INITIATE
-              <span>01 ↗</span>
+              <span>
+                01
+                <span class="icon-switch" aria-hidden="true">
+                  <span class="icon-glyph">↗</span>
+                  <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M14 4h6v6m0-6-9 9" />
+                    <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </span>
+              </span>
             </span>
             <span class="holder-card-top">
               <strong>Первый шаг.</strong>
@@ -112,7 +131,7 @@
             </span>
             <span
               class="holder-product product-initiate"
-              data-parallax-speed="0.035"
+              data-parallax-speed="0.014"
               role="img"
               aria-label="Серебристый металлический картхолдер AUVIX INITIATE"
             ></span>
@@ -129,7 +148,16 @@
           >
             <span class="folder-tab">
               PARTNER
-              <span>02 ↗</span>
+              <span>
+                02
+                <span class="icon-switch" aria-hidden="true">
+                  <span class="icon-glyph">↗</span>
+                  <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M14 4h6v6m0-6-9 9" />
+                    <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </span>
+              </span>
             </span>
             <span class="holder-card-top">
               <strong>Вместе дальше.</strong>
@@ -137,7 +165,7 @@
             </span>
             <span
               class="holder-product product-partner"
-              data-parallax-speed="0.035"
+              data-parallax-speed="0.014"
               role="img"
               aria-label="Чёрный кожаный картхолдер AUVIX PARTNER"
             ></span>
@@ -154,7 +182,16 @@
           >
             <span class="folder-tab">
               APEX
-              <span>03 ↗</span>
+              <span>
+                03
+                <span class="icon-switch" aria-hidden="true">
+                  <span class="icon-glyph">↗</span>
+                  <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                    <path d="M14 4h6v6m0-6-9 9" />
+                    <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </span>
+              </span>
             </span>
             <span class="holder-card-top">
               <strong>Вершина.</strong>
@@ -162,7 +199,7 @@
             </span>
             <span
               class="holder-product product-apex"
-              data-parallax-speed="0.035"
+              data-parallax-speed="0.014"
               role="img"
               aria-label="Чёрный мраморный картхолдер AUVIX APEX"
             ></span>
@@ -233,7 +270,15 @@
         </a>
         <a href="#how">
           <span class="benefit-number">02</span>
-          <span class="benefit-icon">↗</span>
+          <span class="benefit-icon">
+            <span class="icon-switch" aria-hidden="true">
+              <span class="icon-glyph">↗</span>
+              <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                <path d="M14 4h6v6m0-6-9 9" />
+                <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+              </svg>
+            </span>
+          </span>
           <h3>Рекомендации</h3>
           <p>
             Делись пользой.
@@ -253,7 +298,16 @@
         </a>
         <a href="#faq">
           <span class="benefit-number">04</span>
-          <span class="benefit-icon">♧</span>
+          <span class="benefit-icon">
+            <span class="icon-switch" aria-hidden="true">
+              <span class="icon-glyph">♧</span>
+              <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3.5 19v-1a5.5 5.5 0 0 1 11 0v1" />
+                <path d="M16 5.4a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 2.5 4.3v.7" />
+              </svg>
+            </span>
+          </span>
           <h3>Сообщество</h3>
           <p>
             Для тех, кто мыслит
@@ -364,7 +418,15 @@
         <div class="steps">
           <article>
             <span class="step-number">01</span>
-            <span class="step-icon">↗</span>
+            <span class="step-icon">
+              <span class="icon-switch" aria-hidden="true">
+                <span class="icon-glyph">↗</span>
+                <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                  <path d="M14 4h6v6m0-6-9 9" />
+                  <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                </svg>
+              </span>
+            </span>
             <h3>Выбери предложение</h3>
             <p>
               Найди подходящий продукт и изучи условия партнёрской программы
@@ -373,7 +435,15 @@
           </article>
           <article>
             <span class="step-number">02</span>
-            <span class="step-icon">↗</span>
+            <span class="step-icon">
+              <span class="icon-switch" aria-hidden="true">
+                <span class="icon-glyph">↗</span>
+                <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                  <path d="M14 4h6v6m0-6-9 9" />
+                  <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                </svg>
+              </span>
+            </span>
             <h3>Поделись ссылкой</h3>
             <p>
               После подключения размести свою реферальную ссылку в блоге, канале
@@ -407,7 +477,14 @@
             как рекомендации могут стать доходом.
           </p>
           <span class="calc-sticker">
-            польза × рекомендации = возможности ↗
+            польза × рекомендации = возможности
+            <span class="icon-switch" aria-hidden="true">
+              <span class="icon-glyph">↗</span>
+              <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                <path d="M14 4h6v6m0-6-9 9" />
+                <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+              </svg>
+            </span>
           </span>
         </div>
         <div class="calc-panel">
@@ -424,7 +501,7 @@
             Вознаграждение за одну рекомендацию
           </label>
           <div class="reward-input is-fixed">
-            <output id="reward">25 000</output>
+            <output id="reward">~25 000</output>
             <span>₽</span>
           </div>
           <div class="calc-result">
@@ -513,7 +590,15 @@
       </section>
       <!-- ПРИЗЫВ К ДЕЙСТВИЮ: заключительный блок. -->
       <section class="final-cta wrap">
-        <div class="cta-symbol">↗</div>
+        <div class="cta-symbol">
+          <span class="icon-switch" aria-hidden="true">
+            <span class="icon-glyph">↗</span>
+            <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M14 4h6v6m0-6-9 9" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+            </svg>
+          </span>
+        </div>
         <div>
           <div class="eyebrow">
             ТВОЯ СЛЕДУЮЩАЯ ВОЗМОЖНОСТЬ — БЛИЖЕ, ЧЕМ КАЖЕТСЯ
@@ -527,7 +612,13 @@
         </div>
         <button class="button dark" data-join>
           Начать сейчас
-          <span>↗</span>
+          <span class="icon-switch" aria-hidden="true">
+            <span class="icon-glyph">↗</span>
+            <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M14 4h6v6m0-6-9 9" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+            </svg>
+          </span>
         </button>
       </section>
     </main>
@@ -548,8 +639,26 @@
           <br />
           и возможности.
         </p>
-        <a href="#offers">Предложения ↗</a>
-        <a href="#faq">Вопросы и ответы ↗</a>
+        <a href="#offers">
+          Предложения
+          <span class="icon-switch" aria-hidden="true">
+            <span class="icon-glyph">↗</span>
+            <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M14 4h6v6m0-6-9 9" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+            </svg>
+          </span>
+        </a>
+        <a href="#faq">
+          Вопросы и ответы
+          <span class="icon-switch" aria-hidden="true">
+            <span class="icon-glyph">↗</span>
+            <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M14 4h6v6m0-6-9 9" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+            </svg>
+          </span>
+        </a>
       </div>
       <nav class="legal-links" aria-label="Правовая информация">
         <a href="legal.html#privacy">Политика конфиденциальности</a>
@@ -557,7 +666,7 @@
         <a href="legal.html#consent">Согласие на обработку данных</a>
       </nav>
       <div class="footer-bottom">
-        <span>© 2026 auvix. Концепция партнёрской платформы.</span>
+        <span>©&#xfe0e; 2026 auvix. Концепция партнёрской платформы.</span>
         <span>Сделано для тех, кто видит возможности.</span>
       </div>
       <p class="legal">

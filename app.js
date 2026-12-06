@@ -54,7 +54,13 @@ function renderOffers() {
               data-offer="${o.id}"
               aria-label="Подробнее: ${o.name}"
             >
-              ↗
+              <span class="icon-switch" aria-hidden="true">
+                <span class="icon-glyph">↗</span>
+                <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+                  <path d="M14 4h6v6m0-6-9 9" />
+                  <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                </svg>
+              </span>
             </button>
           </div>
         </article>
@@ -76,12 +82,10 @@ document.querySelectorAll(".filter").forEach((button) =>
 $("#search").addEventListener("input", renderOffers);
 renderOffers();
 
-// ПАРАЛЛАКС ГЛАВНОГО ЭКРАНА
+// ПАРАЛЛАКС ОТ ГЛАВНОГО ЭКРАНА ДО КАТАЛОГА
 const parallaxHero = document.querySelector(".luxury-hero");
 const parallaxEnd = document.querySelector("#offers");
-const parallaxLayers = [
-  ...document.querySelectorAll(".luxury-hero [data-parallax-speed]"),
-];
+const parallaxLayers = [...document.querySelectorAll("[data-parallax-speed]")];
 
 if (
   parallaxHero &&
@@ -90,22 +94,42 @@ if (
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ) {
   let parallaxFrame = 0;
+  const mobileParallax = window.matchMedia(
+    "(max-width: 600px), (hover: none) and (pointer: coarse)",
+  );
 
   function updateParallax() {
     if (parallaxFrame) return;
     parallaxFrame = window.requestAnimationFrame(() => {
       parallaxFrame = 0;
       const start = parallaxHero.getBoundingClientRect().top + window.scrollY;
-      const end = parallaxEnd.getBoundingClientRect().top + window.scrollY;
+      const endRect = parallaxEnd.getBoundingClientRect();
+      const end = endRect.top + window.scrollY;
       const distance = Math.min(
         Math.max(window.scrollY - start, 0),
         Math.max(end - start, 0),
       );
+      const offersProgress = Math.min(
+        Math.max(
+          (window.innerHeight - endRect.top) /
+            (window.innerHeight + parallaxEnd.offsetHeight),
+          0,
+        ),
+        1,
+      );
+      const mobileScale = mobileParallax.matches ? 0.55 : 1;
 
       parallaxLayers.forEach((layer) => {
         const speed = Number(layer.dataset.parallaxSpeed);
-        layer.style.setProperty("--parallax-y", `${distance * speed}px`);
+        layer.style.setProperty(
+          "--parallax-y",
+          `${distance * speed * mobileScale}px`,
+        );
       });
+      parallaxEnd.style.setProperty(
+        "--offers-parallax-y",
+        `${offersProgress * -18 * mobileScale}px`,
+      );
     });
   }
 
@@ -201,7 +225,16 @@ function join() {
       <p class="modal-copy">Выбранный канал: <strong>${escapeHtml(profile.channel)}</strong></p>
       <p class="modal-copy">Источник знакомства: <strong>${escapeHtml(profile.source || "не указан")}</strong></p>
       <p class="modal-copy">Это профиль на сайте AUVIX, не регистрация в банке.</p>
-      <button class="button green" id="go-catalog">Выбрать предложение <span>↗</span></button>
+      <button class="button green" id="go-catalog">
+        Выбрать предложение
+        <span class="icon-switch" aria-hidden="true">
+          <span class="icon-glyph">↗</span>
+          <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+            <path d="M14 4h6v6m0-6-9 9" />
+            <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+          </svg>
+        </span>
+      </button>
       <br /><button class="modal-secondary" id="reset-profile">Изменить анкету</button>
     `);
     $("#go-catalog").onclick = () => { close(); $("#offers").scrollIntoView({ behavior: "smooth" }); };
@@ -245,7 +278,16 @@ function join() {
         </select>
         <p class="consent-notice">Перед отправкой прочтите <a href="legal.html#privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>.</p>
         <label class="consent-row"><input type="checkbox" id="partner-consent" required /> Даю отдельное согласие на обработку персональных данных по <a href="legal.html#consent" target="_blank" rel="noopener">тексту согласия</a>.</label>
-        <button class="button green" type="submit" id="submit-application">Отправить анкету <span>↗</span></button>
+        <button class="button green" type="submit" id="submit-application">
+          Отправить анкету
+          <span class="icon-switch" aria-hidden="true">
+            <span class="icon-glyph">↗</span>
+            <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+              <path d="M14 4h6v6m0-6-9 9" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+            </svg>
+          </span>
+        </button>
       </div>
       <p class="modal-copy" id="storage-error" role="status" aria-live="polite"></p>
     </form>
@@ -273,7 +315,10 @@ function join() {
     const status = $("#storage-error");
     if (!name || !username || !socials || !source) { status.textContent = "Заполни все обязательные поля."; return; }
     const submit = $("#submit-application");
-    submit.disabled = true; submit.querySelector("span").textContent = "…";
+    const submitIcon = submit.querySelector(".icon-switch");
+    submit.disabled = true;
+    submitIcon.classList.add("is-busy");
+    submit.querySelector(".icon-glyph").textContent = "…";
     status.textContent = "Отправляем анкету…";
     // Анкета уходит на /api/application (файл worker.js), а он пересылает её в Telegram.
     const payload = { name, username, socials, channel, source, ageConfirmed: true, consent: true };
@@ -295,7 +340,9 @@ function join() {
         telegram: "Telegram не принял сообщение" + (info.detail ? " (" + info.detail + ")" : "") + ". Владельцу сайта нужно проверить токен бота и ID получателя и нажать Start в боте.",
       };
       status.textContent = reasons[error.message] || "Не удалось отправить анкету. Проверь подключение к интернету и попробуй позже.";
-      submit.disabled = false; submit.querySelector("span").textContent = "↗";
+      submit.disabled = false;
+      submitIcon.classList.remove("is-busy");
+      submit.querySelector(".icon-glyph").textContent = "↗";
     }
   };
 }
@@ -340,7 +387,13 @@ $("#offer-grid").addEventListener("click", (e) => {
         rel="noopener noreferrer"
       >
         ${o.referralUrl ? "Перейти к предложению" : "На сайт банка"}
-        <span>↗</span>
+        <span class="icon-switch" aria-hidden="true">
+          <span class="icon-glyph">↗</span>
+          <svg class="mobile-icon" viewBox="0 0 24 24" focusable="false">
+            <path d="M14 4h6v6m0-6-9 9" />
+            <path d="M18 13v6a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+          </svg>
+        </span>
       </a>
       <button class="button dark" id="detail-join">Мой профиль</button>
     </div>
