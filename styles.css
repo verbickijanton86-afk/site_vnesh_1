@@ -841,6 +841,64 @@ h2 {
 .calc-copy h2 span {
   color: var(--green);
 }
+.calc-copy h2.layered-heading {
+  max-width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transform:
+    perspective(1000px)
+    rotateX(var(--layer-rotate-x, 0deg))
+    rotateY(var(--layer-rotate-y, 0deg));
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.calc-copy h2.layered-heading .layered-heading__line {
+  position: relative;
+  display: block;
+  color: #f8f8f8;
+  font-style: italic;
+  text-shadow:
+    calc(1px + var(--layer-shadow-x, 0px))
+      calc(1px + var(--layer-shadow-y, 0px)) 0 #bcbcbc,
+    calc(2px + var(--layer-shadow-x, 0px))
+      calc(2px + var(--layer-shadow-y, 0px)) 0 #898989,
+    calc(3px + var(--layer-shadow-x, 0px))
+      calc(3px + var(--layer-shadow-y, 0px)) 0 #555,
+    4px 4px 0 #303030,
+    5px 6px 12px rgba(0, 0, 0, 0.45);
+  transform: translate3d(
+    var(--layer-front-x, 0px),
+    var(--layer-front-y, 0px),
+    5px
+  );
+  transition: transform 240ms ease-out;
+  hyphens: none;
+  overflow-wrap: normal;
+}
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .calc-copy h2.layered-heading {
+    transform: none;
+  }
+  .calc-copy h2.layered-heading .layered-heading__line {
+    transform: none;
+    text-shadow:
+      1px 1px 0 #aaa,
+      2px 2px 0 #777,
+      3px 3px 0 #444,
+      4px 5px 9px rgba(0, 0, 0, 0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calc-copy h2.layered-heading,
+  .calc-copy h2.layered-heading .layered-heading__line {
+    transition: none;
+  }
+  .calc-copy h2.layered-heading {
+    transform: none;
+  }
+  .calc-copy h2.layered-heading .layered-heading__line {
+    transform: none;
+  }
+}
 .calc-copy p {
   font-size: 13px;
   color: #979797;

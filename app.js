@@ -87,6 +87,49 @@ document.querySelectorAll(".filter").forEach((button) =>
 $("#search").addEventListener("input", renderOffers);
 renderOffers();
 
+const layeredHeading = document.querySelector(".layered-heading");
+if (
+  layeredHeading &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  let pointerX = 0;
+  let pointerY = 0;
+  let headingFrame = 0;
+
+  layeredHeading.addEventListener("pointermove", (event) => {
+    const bounds = layeredHeading.getBoundingClientRect();
+    pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+    if (headingFrame) return;
+
+    headingFrame = window.requestAnimationFrame(() => {
+      headingFrame = 0;
+      const x = Math.max(-1, Math.min(1, pointerX));
+      const y = Math.max(-1, Math.min(1, pointerY));
+      layeredHeading.style.setProperty("--layer-rotate-x", `${-y * 1.4}deg`);
+      layeredHeading.style.setProperty("--layer-rotate-y", `${x * 1.8}deg`);
+      layeredHeading.style.setProperty("--layer-front-x", `${x * 1.2}px`);
+      layeredHeading.style.setProperty("--layer-front-y", `${y * 1.2}px`);
+      layeredHeading.style.setProperty("--layer-shadow-x", `${-x}px`);
+      layeredHeading.style.setProperty("--layer-shadow-y", `${-y}px`);
+    });
+  });
+
+  layeredHeading.addEventListener("pointerleave", () => {
+    if (headingFrame) window.cancelAnimationFrame(headingFrame);
+    headingFrame = 0;
+    [
+      "--layer-rotate-x",
+      "--layer-rotate-y",
+      "--layer-front-x",
+      "--layer-front-y",
+      "--layer-shadow-x",
+      "--layer-shadow-y",
+    ].forEach((property) => layeredHeading.style.removeProperty(property));
+  });
+}
+
 // ПАРАЛЛАКС ОТ ГЛАВНОГО ЭКРАНА ДО КАТАЛОГА
 const parallaxHero = document.querySelector(".luxury-hero");
 const parallaxEnd = document.querySelector("#offers");
