@@ -2966,6 +2966,216 @@ img:not(.brand-logo) {
   }
 }
 
+/* Премиальная подача коллекции картхолдеров. */
+.holder-card {
+  width: 40%;
+  border: 1px solid rgba(208, 211, 214, 0.3);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(120, 124, 129, 0.19), transparent 49%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.07), transparent 45%),
+    linear-gradient(145deg, #242527 0%, #101112 38%, #090a0b 72%, #191a1b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 32px rgba(255, 255, 255, 0.025),
+    0 24px 60px rgba(0, 0, 0, 0.48);
+  overflow: hidden;
+  filter: brightness(0.7);
+}
+.holder-card::before,
+.holder-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.holder-card::before {
+  z-index: 1;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.085), transparent 20% 76%, rgba(255, 255, 255, 0.035)),
+    radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.065), transparent 43%);
+}
+.holder-card::after {
+  z-index: 4;
+  background: linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, 0.1) 47%, transparent 62%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  opacity: 0;
+  transition: background-position 0.8s ease, opacity 0.55s ease;
+}
+.holder-card.is-active {
+  border-color: rgba(224, 226, 228, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 38px rgba(255, 255, 255, 0.045),
+    0 30px 75px rgba(0, 0, 0, 0.62),
+    0 0 32px rgba(225, 228, 232, 0.07);
+}
+.holder-card-top {
+  z-index: 3;
+}
+.holder-card-top strong {
+  color: #e4e4e3;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.holder-card-top > span {
+  color: #a4a6a8;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+.folder-tab {
+  z-index: 2;
+  color: #d3d4d4;
+  border-color: rgba(208, 211, 214, 0.26);
+  background: linear-gradient(120deg, #272829, #111213 80%);
+}
+.holder-product {
+  z-index: 2;
+  inset: 34px 20px 48px;
+  background-position: center;
+  background-size: contain;
+  border-radius: 12px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 89%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 89%, transparent);
+  filter: drop-shadow(0 10px 22px rgba(220, 224, 230, 0.13));
+}
+.holder-caption {
+  z-index: 3;
+  bottom: 22px;
+  gap: 6px;
+}
+.holder-caption > span {
+  color: #aeb0b2;
+  font-size: 7px;
+  letter-spacing: 1.7px;
+}
+.holder-caption strong {
+  color: #d8d9da;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+}
+.holder-requirement {
+  color: #f0efec;
+  font-size: clamp(14px, 1.55vw, 19px);
+}
+.holder-card[data-holder="0"] .holder-caption strong {
+  color: #c4c6c8;
+}
+.holder-card[data-holder="1"] .holder-caption strong {
+  color: #dedfdf;
+}
+.holder-card[data-holder="2"] .holder-caption strong {
+  color: #f0efec;
+}
+.collection-arrow {
+  border-color: rgba(210, 213, 216, 0.3);
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+@media (min-width: 601px) {
+  .holder-card {
+    left: 2%;
+  }
+  .holder-card:nth-child(2) {
+    left: 30%;
+  }
+  .holder-card:nth-child(3) {
+    left: 58%;
+  }
+}
+
+@media (hover: hover) and (min-width: 601px) {
+  .holder-card.is-active:hover {
+    transform: translateY(-29px) rotate(0deg) scale(1.008);
+  }
+  .holder-card:hover::after,
+  .holder-card:focus-visible::after {
+    background-position: 0 0;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .holder-card,
+  .holder-card:nth-child(2),
+  .holder-card:nth-child(3) {
+    width: 74%;
+    max-width: 340px;
+    height: 345px;
+    border: 1px solid rgba(208, 211, 214, 0.3);
+    border-radius: 18px;
+    background:
+      radial-gradient(ellipse at 50% 34%, rgba(120, 124, 129, 0.19), transparent 49%),
+      radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.07), transparent 45%),
+      linear-gradient(145deg, #242527 0%, #101112 38%, #090a0b 72%, #191a1b 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.13),
+      inset 0 0 32px rgba(255, 255, 255, 0.025),
+      0 24px 60px rgba(0, 0, 0, 0.48);
+    transform: translateX(calc(-50% + var(--offset, 0) * 83%)) translateY(20px) scale(0.8);
+    filter: brightness(0.7);
+    mix-blend-mode: normal;
+  }
+  .holder-card.is-active {
+    transform: translateX(-50%) translateY(0) scale(1);
+    border-color: rgba(224, 226, 228, 0.52);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 0 38px rgba(255, 255, 255, 0.045),
+      0 30px 75px rgba(0, 0, 0, 0.62),
+      0 0 32px rgba(225, 228, 232, 0.07);
+    filter: brightness(1);
+  }
+  .holder-product {
+    inset: 20px 18px 82px;
+  }
+  .holder-caption {
+    bottom: 19px;
+    left: 18px;
+    right: 18px;
+    gap: 6px;
+  }
+  .holder-caption > span {
+    display: block;
+    font-size: 6px;
+    letter-spacing: 1.3px;
+  }
+  .holder-caption strong {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+  }
+  .holder-requirement {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 360px) {
+  .holder-card,
+  .holder-card:nth-child(2),
+  .holder-card:nth-child(3) {
+    height: 300px;
+  }
+  .holder-product {
+    inset: 14px 14px 74px;
+  }
+  .holder-caption {
+    bottom: 15px;
+  }
+  .holder-requirement {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holder-card::after,
+  .collection-arrow {
+    transition: none;
+  }
+}
+
 .collection-heading p,
 .luxury-benefits p,
 .offer-card p,
@@ -3193,9 +3403,6 @@ body.is-loading { overflow: hidden; }
 }
 .bank-logo[src$="psb.png"] {
   filter: brightness(1.5);
-}
-.bank-slider:hover .bank-track {
-  animation-play-state: paused;
 }
 @keyframes bankLogoScroll {
   to {
