@@ -3143,6 +3143,94 @@ body.is-loading { overflow: hidden; }
   }
 }
 
+.banks-strip {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.bank-logo-credit {
+  display: inline-block;
+  margin-top: 6px;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 0.3px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bank-slider {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.bank-track {
+  display: flex;
+  width: max-content;
+  animation: bankLogoScroll 40s linear infinite;
+  will-change: transform;
+}
+.bank-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(40px, 4.2vw, 56px);
+  padding-right: clamp(40px, 4.2vw, 56px);
+}
+.bank-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 34px;
+  max-width: 180px;
+  border-radius: 0;
+  object-fit: contain;
+  opacity: 0.82;
+}
+.bank-logo[src$="vtb.svg"] {
+  filter: brightness(1.6);
+}
+.bank-logo[src$="psb.png"] {
+  filter: brightness(1.5);
+}
+.bank-slider:hover .bank-track {
+  animation-play-state: paused;
+}
+@keyframes bankLogoScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 600px) {
+  .banks-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .bank-group {
+    gap: clamp(40px, 10vw, 44px);
+    padding-right: clamp(40px, 10vw, 44px);
+  }
+  .bank-logo {
+    height: 32px;
+    max-width: 160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bank-slider {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .bank-track {
+    animation: none;
+    will-change: auto;
+  }
+  .bank-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* 6. ПРИ НАВЕДЕНИИ КУРСОРА КАРТА БАНКА ОКРАШИВАЕТСЯ В ФИРМЕННЫЙ ЦВЕТ (--brand из config.js) */
 .credit-card:before {
   content: "";
