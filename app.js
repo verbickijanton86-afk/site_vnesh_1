@@ -28,6 +28,11 @@ function renderOffers() {
           class="offer-card"
           style="--bank:${o.color};--brand:${o.brand || o.color}"
         >
+          <a
+            class="offer-card__link"
+            href="${o.referralUrl || o.url}"
+            aria-label="Открыть предложение: ${o.name} — ${o.title}"
+          ></a>
           <div class="card-top">
             <span class="bank-icon ${o.className}" aria-hidden="true">
               ${o.mark}

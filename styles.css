@@ -631,6 +631,7 @@ h2 {
   gap: 17px;
 }
 .offer-card {
+  position: relative;
   background: #1b1b1b;
   border: 1px solid #2c2c2c;
   border-radius: 13px;
@@ -774,6 +775,8 @@ h2 {
   font-size: 11px;
 }
 .round-button {
+  position: relative;
+  z-index: 4;
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -3653,6 +3656,16 @@ body.is-loading { overflow: hidden; }
   }
 }
 
+.offer-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+.offer-card__link:focus-visible {
+  outline-offset: -4px;
+}
+
 @media (max-width: 600px) {
   .offer-card {
     display: grid;
@@ -3664,6 +3677,14 @@ body.is-loading { overflow: hidden; }
       "bottom bottom";
     column-gap: 12px;
     padding: 15px;
+    transition:
+      transform 180ms ease,
+      border-color 200ms ease,
+      filter 180ms ease;
+  }
+  .offer-card:active {
+    transform: scale(0.995);
+    filter: brightness(0.94);
   }
   .card-top {
     grid-area: top;
@@ -3747,5 +3768,13 @@ body.is-loading { overflow: hidden; }
   }
   .round-button {
     flex: 0 0 40px;
+  }
+  #offers .section-heading h2 {
+    max-width: 100%;
+    margin-bottom: 12px;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
   }
 }
