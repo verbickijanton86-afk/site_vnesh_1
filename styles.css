@@ -14,7 +14,7 @@
 /* 1. БАЗОВЫЕ КОМПОНЕНТЫ: шрифт, кнопки, каталог, калькулятор, окна. */
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
 :root {
-  --bg: #0f0f0f;
+  --bg: #0a0a0a;
   --panel: #202020;
   --green: #757575;
   --deep: #404040;
@@ -680,6 +680,7 @@ h2 {
 .card-visual {
   position: relative;
   overflow: hidden;
+  border-radius: var(--media-radius);
   height: 140px;
   margin: 22px -23px 0;
   display: grid;
@@ -693,7 +694,7 @@ h2 {
 .credit-card {
   width: 160px;
   height: 98px;
-  border-radius: 10px;
+  border-radius: var(--media-radius);
   transform: rotate(-13deg);
   background: linear-gradient(
     130deg,
@@ -985,7 +986,7 @@ input[type="range"] {
   margin-bottom: 75px;
   background: var(--green);
   color: var(--bg);
-  border-radius: 18px;
+  border-radius: var(--media-radius);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1892,16 +1893,41 @@ summary {
 }
 /* 3. АКТУАЛЬНЫЙ ДИЗАЙН AUVIX: палитра, шапка, главный экран, коллекция. */
 :root {
-  --bg: #050505;
+  --bg: #0a0a0a;
   --panel: #151515;
   --green: #eee;
   --deep: #555;
   --white: #f5f5f5;
   --muted: #969696;
   --line: #252525;
+  --media-radius: 14px;
 }
 body {
-  background: #050505;
+  position: relative;
+  isolation: isolate;
+  background: #0a0a0a;
+}
+.radial-dark-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #0a0a0a;
+  background-image: radial-gradient(
+    circle 560px at 50% 8%,
+    #525252 0%,
+    rgba(82, 82, 82, 0.72) 30%,
+    rgba(82, 82, 82, 0.34) 60%,
+    rgba(82, 82, 82, 0.08) 85%,
+    transparent 100%
+  );
+}
+img:not(.brand-logo) {
+  border-radius: var(--media-radius);
+  object-fit: cover;
+}
+.brand-logo {
+  border-radius: 0;
 }
 .header {
   height: 84px;
@@ -1965,7 +1991,7 @@ body {
   isolation: isolate;
   overflow: hidden;
   padding-top: 55px;
-  background: radial-gradient(ellipse at 50% 70%, #1b1b1b 0, transparent 54%);
+  background: transparent;
 }
 .luxury-hero [data-parallax-speed] {
   translate: 0 var(--parallax-y, 0px);
@@ -2109,7 +2135,7 @@ body {
   top: 58px;
   left: 1%;
   border: 1px solid #555;
-  border-radius: 14px 14px 0 0;
+  border-radius: var(--media-radius);
   color: #eee;
   background: linear-gradient(
     125deg,
@@ -2205,6 +2231,8 @@ body {
   background-repeat: no-repeat;
   background-size: contain;
   background-position: 50% 100%;
+  border-radius: var(--media-radius);
+  overflow: hidden;
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -2686,7 +2714,7 @@ body {
   }
   .luxury-hero {
     padding-top: 43px;
-    background: radial-gradient(ellipse at 50% 63%, #252525 0, transparent 52%);
+    background: transparent;
   }
   .hero-top h1 {
     width: min(77%, 390px);
@@ -2751,7 +2779,7 @@ body {
     height: 345px;
     left: 50%;
     top: 10px;
-    border-radius: 18px;
+    border-radius: var(--media-radius);
     background: transparent;
     border-color: transparent;
     box-shadow: none;
